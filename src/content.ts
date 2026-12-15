@@ -37,7 +37,7 @@ export const projects = {
   oven: {
     name: 'Oven to Orders',
     liveUrl: 'https://ovens-to-order.netlify.app/' as string | null,
-    codeUrl: 'https://github.com/farhan-feroze/oven-to-orders',
+    codeUrl: null as string | null,
     image: 'img/oven.webp',
   },
 }
