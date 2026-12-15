@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
-export type View = 'film' | 'still'
+export type View = 'tower' | 'still'
 
 const STORAGE_KEY = 'view'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
-// A phone on its side is too short for the film's text to stay readable.
+// A phone on its side is too short for the tower's text to stay readable.
 const SHORT_LANDSCAPE = '(orientation: landscape) and (max-height: 500px)'
 
 type DeviceHints = Navigator & {
@@ -24,13 +24,13 @@ function isWeakDevice() {
 function automaticView(): View {
   const still =
     matchMedia(REDUCED_MOTION).matches || matchMedia(SHORT_LANDSCAPE).matches || isWeakDevice()
-  return still ? 'still' : 'film'
+  return still ? 'still' : 'tower'
 }
 
 /** The visitor's own choice: `?view=` in the address, or the last button they pressed. */
 function chosenView(): View | null {
   const value = new URLSearchParams(location.search).get('view') ?? readStorage()
-  return value === 'film' || value === 'still' ? value : null
+  return value === 'tower' || value === 'still' ? value : null
 }
 
 // Storage can be blocked (private modes, strict settings); the site must still load.

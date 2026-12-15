@@ -1,7 +1,8 @@
 # Portfolio
 
 Freelance portfolio built with React, TypeScript and Vite. The home page is a
-scroll-driven film made with CSS 3D transforms, with no 3D or animation library.
+pixel-art tower in the rain: one floor for each project, drawn on a small canvas
+with no game, 3D or animation library.
 
 ## Run it
 
@@ -21,9 +22,13 @@ can serve.
 
 ## Two views
 
-The film is the default. Visitors get the simple view, an ordinary scrolling
+The tower is the default. Visitors get the simple view, an ordinary scrolling
 page, if their system asks for reduced motion, the device is low on memory or
 processor cores, data saver is on, or a phone is held sideways. They can switch
-by button, and `?view=film` or `?view=still` forces one for testing.
+by button, and `?view=tower` or `?view=still` forces one for testing.
 
-The film's positions and timing are in `src/film/timeline.ts`.
+## The tower
+
+`src/tower/` holds it. `Tower.tsx` is the markup, `startTower.ts` runs the frame
+loop, `layout.ts` has the floors and tappable spots, and `intro.ts` is the opening
+camera: a small hand-written 3D projection that lands on the flat scene.

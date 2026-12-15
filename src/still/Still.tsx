@@ -81,7 +81,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
             <ContactList />
             <FullEffectsButton onClick={onFullEffects} />
           </div>
-          <img src={photo} alt="Farhan" width="480" height="600" loading="lazy" />
+          <img src={photo} alt="Farhan" width="720" height="936" loading="lazy" />
         </div>
       </section>
     </main>

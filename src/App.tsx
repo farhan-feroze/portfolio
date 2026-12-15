@@ -1,12 +1,12 @@
-import { Film } from './film/Film'
 import { Still } from './still/Still'
+import { Tower } from './tower/Tower'
 import { useView } from './useView'
 
 export function App() {
   const [view, setView] = useView()
-  return view === 'film' ? (
-    <Film onSimpleView={() => setView('still')} />
+  return view === 'tower' ? (
+    <Tower onSimpleView={() => setView('still')} />
   ) : (
-    <Still onFullEffects={() => setView('film')} />
+    <Still onFullEffects={() => setView('tower')} />
   )
 }

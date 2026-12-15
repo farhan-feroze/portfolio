@@ -1,0 +1,77 @@
+.tower { position: relative; height: calc(100vh + 4200px); height: calc(100dvh + 4200px); background: #0b0e17; font-size: 17px; }
+.tower .view { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.tower canvas { display: block; image-rendering: pixelated; }
+.tower .shot { position: absolute; object-fit: cover; cursor: pointer; }
+.tower h1, .tower h2 { font-family: 'Pixelify Sans', monospace; font-weight: 700; letter-spacing: 0; line-height: 1.05; }
+.tower h1 { font-size: 54px; }
+.tower h2 { font-size: 44px; }
+.tower p { margin: 14px 0 0; }
+.tower .gold { color: var(--gold); }
+.tower .clay { color: var(--atelier); }
+.tower .coral { color: var(--oven); }
+.tower .kicker { font-family: Silkscreen, monospace; font-size: 14px; margin-bottom: 10px; }
+.tower .hint { margin-top: 22px; color: #9ea2b3; }
+
+.tower .panel { position: absolute; left: 80px; top: 50%; width: 440px; margin-top: -190px; }
+.tower .panel[data-p='0'], .tower .panel[data-p='4'] { width: 480px; }
+.tower .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tower .chip { font-size: 15px; background: transparent; border: 2px solid #5a5f73; padding: 7px 14px; }
+.tower .chip[aria-pressed='true'] { background: #f2f2f0; color: #0b0e17; border-color: #f2f2f0; }
+.tower .info { min-height: 56px; }
+.tower .actions { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 18px; }
+.tower .go { display: inline-block; padding: 11px 14px; border: 0; font: 14px/1.55 Silkscreen, monospace; text-decoration: none; background: var(--gold); color: #0b0e17; box-shadow: 4px 4px 0 #6e4a30; }
+.tower a.go:hover { color: #0b0e17; filter: brightness(1.08); }
+.tower .alt { background: #1b2236; color: #f2f2f0; box-shadow: 4px 4px 0 #05070d; }
+.tower a.alt:hover { color: var(--gold); }
+.tower .send { background: var(--data); box-shadow: 4px 4px 0 #1f6654; }
+.tower .send:disabled { opacity: .6; cursor: default; }
+.tower .contact-list { font: 16px/1.55 var(--body); }
+.tower .contact-list li { padding: 11px 0; border-top-width: 2px; }
+.tower .me { display: flex; align-items: center; gap: 14px; margin: 18px 0 4px; }
+.tower .me img { width: 100px; height: 130px; object-fit: cover; border: 3px solid var(--gold); }
+.tower .me p { margin: 0; }
+
+.tower .lift { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.tower .lift button { width: 44px; height: 44px; border: 2px solid #5a5f73; background: rgba(11, 14, 23, .75); color: var(--muted); font: 14px Silkscreen, monospace; }
+.tower .lift button[aria-current='true'] { background: var(--gold); border-color: var(--gold); color: #0b0e17; }
+.tower .brand { position: absolute; left: 80px; top: 28px; border: 0; padding: 0; background: none; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; }
+.tower .simple { position: absolute; left: 80px; bottom: 20px; }
+.tower .skip { position: absolute; right: 28px; bottom: 24px; font: 13px Silkscreen, monospace; background: rgba(11, 14, 23, .75); border: 2px solid #5a5f73; padding: 8px 14px; }
+.tower .skip[hidden] { display: none; }
+
+.tower .neon { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: 'Pixelify Sans', monospace; font-weight: 700; white-space: nowrap; color: #d9fff5; background: rgba(9, 40, 40, .75); border: 2px solid var(--data); box-shadow: 0 0 18px rgba(116, 220, 192, .55), inset 0 0 12px rgba(116, 220, 192, .35); text-shadow: 0 0 10px var(--data); }
+.tower .stamp { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: Silkscreen, monospace; color: #ff6b5a; border: 3px solid #ff6b5a; background: rgba(246, 234, 215, .94); transform: rotate(-10deg); }
+.tower .say { position: absolute; pointer-events: none; width: max-content; max-width: 230px; transform: translate(-50%, -100%); padding: 8px 12px; background: #f6ead7; color: #14121a; font: 12px/1.35 Silkscreen, monospace; box-shadow: 4px 4px 0 rgba(0, 0, 0, .45); }
+.tower .say::after { content: ''; position: absolute; left: 50%; top: 100%; border: 7px solid transparent; border-top-color: #f6ead7; }
+.tower .say.up { transform: translate(-100%, 0); max-width: 260px; }
+.tower .say.up::after { left: auto; right: 18px; top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #f6ead7; }
+
+.tower .shade { display: none; }
+.tower .port .shade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(transparent, rgba(9, 12, 22, .92) 16%); }
+.tower .port .panel { left: 20px; right: 20px; width: auto; margin-top: 6px; }
+.tower .port h1 { font-size: 38px; }
+.tower .port h2 { font-size: 30px; }
+.tower .port p { font-size: 15px; margin-top: 8px; line-height: 1.45; }
+.tower .port .kicker { font-size: 11px; margin-bottom: 6px; }
+.tower .port .chips { gap: 6px; margin-top: 10px; }
+.tower .port .chip { font-size: 13px; padding: 5px 10px; }
+.tower .port .info { min-height: 42px; margin-top: 6px; }
+.tower .port .actions { gap: 10px 8px; margin-top: 8px; }
+.tower .port .go { padding: 9px 12px; font-size: 12px; }
+.tower .port .contact-list { font-size: 14px; }
+.tower .port .contact-list li { padding: 7px 0; }
+.tower .port .me { margin: 8px 0 6px; }
+.tower .port .me img { width: 64px; height: 83px; }
+.tower .port .say { font-size: 10px; padding: 6px 9px; max-width: 200px; }
+.tower .port .brand { left: 16px; top: 16px; font-size: 17px; }
+.tower .port .simple { left: auto; right: 14px; bottom: auto; top: 12px; }
+.tower .port .lift { right: auto; left: 50%; top: auto; bottom: 10px; transform: translateX(-50%); flex-direction: row; gap: 6px; }
+.tower .port .lift button { width: 40px; height: 36px; }
+
+/* Short phones: the room keeps the top half, so the words tighten up. */
+@media (max-height: 760px) {
+  .tower .port .lede { display: none; }
+  .tower .port .panel { margin-top: 2px; }
+  .tower .port .info { min-height: 36px; font-size: 13px; line-height: 1.35; }
+  .tower .port .say.up { display: none; }
+}
