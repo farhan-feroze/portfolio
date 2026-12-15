@@ -34,8 +34,8 @@ function Chips({ floor }: { floor: number }) {
 function Links({ liveUrl, codeUrl }: { liveUrl: string | null; codeUrl: string }) {
   return (
     <>
-      {liveUrl ? <a className="go" href={liveUrl}>Live demo</a> : <span className="go alt">Link coming</span>}
-      <a className="go alt" href={codeUrl}>Code</a>
+      {liveUrl ? <a className="go" href={liveUrl} target="_blank" rel="noreferrer">Live demo</a> : <span className="go alt">Link coming</span>}
+      <a className="go alt" href={codeUrl} target="_blank" rel="noreferrer">Code</a>
     </>
   )
 }

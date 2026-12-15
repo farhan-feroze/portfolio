@@ -4,11 +4,11 @@ export function ProjectLinks({ liveUrl, codeUrl }: Props) {
   return (
     <div className="links">
       {liveUrl ? (
-        <a className="button" href={liveUrl}>Live demo</a>
+        <a className="button" href={liveUrl} target="_blank" rel="noreferrer">Live demo</a>
       ) : (
         <span className="button button-pending">Live link coming</span>
       )}
-      <a className="button button-outline" href={codeUrl}>Code</a>
+      <a className="button button-outline" href={codeUrl} target="_blank" rel="noreferrer">Code</a>
     </div>
   )
 }
