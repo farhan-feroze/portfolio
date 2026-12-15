@@ -25,7 +25,7 @@ export const projects = {
   porchlight: {
     name: 'Porchlight Apply',
     liveUrl: 'https://porchlight-apply.vercel.app' as string | null,
-    codeUrl: 'https://github.com/farhan-feroze/porchlight-apply',
+    codeUrl: null as string | null,
     image: 'img/porchlight.webp',
   },
   atelier: {
