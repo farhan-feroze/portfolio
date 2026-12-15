@@ -84,6 +84,9 @@
 .contact h2 { font-size: clamp(40px, 7vw, 64px); }
 .contact p { max-width: 440px; margin: 20px 0 28px; }
 .contact .quiet { margin-top: 24px; }
+.contact .lead-sent h2 { font-size: 32px; }
+.contact .lead-error, .contact .lead-note { max-width: none; }
+.contact .lead, .contact .socials { max-width: 560px; }
 .contact > img { flex: 0 1 230px; width: 230px; height: auto; margin: 0 auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 115px 115px 14px 14px; border: 1px solid var(--gold); }
 
 @media (max-width: 700px) {

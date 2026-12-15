@@ -16,8 +16,12 @@ can serve.
 
 ## Change the content
 
-- Contact details and project links: `src/content.ts`. A contact value of `null`
+- Text choices, social links and project links: `src/content.ts`. A link of `null`
   shows its placeholder.
+- Lead form: put your access key from [web3forms.com](https://web3forms.com) in
+  `contact.formKey` in the same file. The key is safe to publish; your email
+  address stays with Web3Forms. Until it is set, the form opens the visitor's
+  email app with the note filled in, addressed to `contact.email`.
 - Images: replace the sources in `images/`, then `npm run images`.
 
 ## Two views

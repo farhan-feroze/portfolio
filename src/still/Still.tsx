@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ContactList } from '../ContactList'
 import { photo, projects } from '../content'
+import { LeadForm } from '../LeadForm'
 import { ProjectLinks } from '../ProjectLinks'
+import { Socials } from '../Socials'
 import { TakeApart } from './TakeApart'
 import { XRay } from './XRay'
 import './still.css'
@@ -12,7 +13,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
     <main className="still">
       <header className="wrap still-header">
         <div className="brand">
-          Farhan<span> / React developer</span>
+          Farhan<span> / Software engineer</span>
         </div>
         <nav>
           <a href="#work">Work</a>
@@ -27,7 +28,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
             <br />
             <em>Solid underneath.</em>
           </h1>
-          <p>I build websites and web apps that look sharp and keep working: screens, server, database and payments.</p>
+          <p>I design and build software that looks sharp and keeps working: websites, web apps, SaaS products, iOS and Android apps, and more.</p>
           <div className="links">
             <a className="button" href="#work">See how it's built</a>
             <a className="button button-outline" href="#contact">Start a project</a>
@@ -77,8 +78,9 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
         <div className="wrap contact">
           <div>
             <h2>Let's build yours.</h2>
-            <p>Tell me what you need. A few lines is enough to start.</p>
-            <ContactList />
+            <p>Bring me the problem. A few lines is enough to start.</p>
+            <LeadForm sentTitle="Got your note." />
+            <Socials />
             <FullEffectsButton onClick={onFullEffects} />
           </div>
           <img src={photo} alt="Farhan" width="720" height="936" loading="lazy" />

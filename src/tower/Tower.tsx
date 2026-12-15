@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
-import { ContactList } from '../ContactList'
-import { photo, projects } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import { builds, photo, projects } from '../content'
+import { LeadForm } from '../LeadForm'
+import { Socials } from '../Socials'
 import { SPOTS } from './layout'
 import { startTower } from './startTower'
 import './tower.css'
@@ -42,6 +43,15 @@ function Links({ liveUrl, codeUrl }: { liveUrl: string | null; codeUrl: string }
 /** The home page: a tower in the rain, one floor for each project. */
 export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
   const root = useRef<HTMLDivElement>(null)
+  const desk = useRef<HTMLDialogElement>(null)
+  const sent = useRef(false)
+  // A new round gives a blank form after a note has gone.
+  const [round, setRound] = useState(0)
+  const closed = () => {
+    if (!sent.current) return
+    sent.current = false
+    setRound((n) => n + 1)
+  }
   useEffect(() => startTower(root.current!), [])
 
   return (
@@ -55,15 +65,26 @@ export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
         <div className="neon" aria-hidden="true">Farhan.dev</div>
         <div className="stamp" aria-hidden="true">RECEIVED</div>
         <div className="say" />
+        <div className="metag" aria-hidden="true">
+          <svg viewBox="0 0 10 7" shapeRendering="crispEdges">
+            <path d="M3 0h1v1H3zM2 1h2v1H2zM1 2h3v1H1zM0 3h10v1H0zM1 4h3v1H1zM2 5h2v1H2zM3 6h1v1H3z" />
+          </svg>
+          <span>Me!</span>
+        </div>
         <div className="shade" />
 
         <section className="panel" data-p="0">
-          <div className="kicker gold">Farhan · React developer</div>
+          <div className="kicker gold">Farhan · Software engineer</div>
           <h1>
             Rain outside.<br />
             <span className="gold">No leaks inside.</span>
           </h1>
-          <p>I build websites and web apps that stay watertight, whatever the weather.</p>
+          <p>I design and build software that stays watertight, from the first screen to the database.</p>
+          <ul className="builds">
+            {builds.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
           <p className="kicker hint">Scroll down ↓</p>
         </section>
 
@@ -101,11 +122,16 @@ export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
         <section className="panel" data-p="4">
           <div className="kicker gold">Ground floor</div>
           <h2>Come in out of the rain.</h2>
-          <div className="me">
-            <img src={photo} alt="Farhan" />
-            <p>Tell me what you need. A few lines is enough to start.</p>
+          <p>Bring me the problem. A few lines is enough to start.</p>
+          <div className="hello">
+            <button className="go hello-button" onClick={() => desk.current!.showModal()}>
+              Contact me, I don't bite <span aria-hidden="true">😈</span>
+            </button>
+            <svg className="hello-arrow" viewBox="0 0 10 7" shapeRendering="crispEdges" aria-hidden="true">
+              <path d="M3 0h1v1H3zM2 1h2v1H2zM1 2h3v1H1zM0 3h10v1H0zM1 4h3v1H1zM2 5h2v1H2zM3 6h1v1H3z" />
+            </svg>
           </div>
-          <ContactList />
+          <Socials />
         </section>
 
         <button className="brand" title="Play the opening again" data-chrome>
@@ -122,6 +148,28 @@ export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
           ))}
         </nav>
         <button className="skip" hidden>Skip ›</button>
+
+        <dialog className="desk" ref={desk} aria-label="Leave a note" onClose={closed}>
+          <button className="desk-close" aria-label="Close" onClick={() => desk.current!.close()}>×</button>
+          <LeadForm
+            key={round}
+            header={
+              <>
+                <div className="kicker gold">Front desk</div>
+                <h2>Leave a note.</h2>
+                <p className="desk-intro">It comes straight to my inbox.</p>
+              </>
+            }
+            sentTitle="Your note is upstairs."
+            onSent={() => {
+              sent.current = true
+              // The tower lights a window and sends an envelope up to it.
+              root.current!.dispatchEvent(new Event('tower:note'))
+            }}
+            done={<button className="lead-send" onClick={() => desk.current!.close()}>Back to the lobby</button>}
+          />
+          <Socials />
+        </dialog>
       </div>
     </main>
   )

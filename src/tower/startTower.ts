@@ -25,6 +25,7 @@ export function startTower(root: HTMLElement) {
   const bubble = $('.say')
   const sign = $('.neon')
   const stamp = $('.stamp')
+  const tag = $('.metag')
   const send = $<HTMLButtonElement>('[data-send]')
   const skip = $('.skip')
   const chrome = all('[data-chrome]')
@@ -44,6 +45,8 @@ export function startTower(root: HTMLElement) {
 
   let pick = ''
   let target = 0
+  /** When a note was sent from the front desk, on the stage clock. */
+  let noteAt: number | null = null
 
   const choose = (key: string) => {
     pick = key
@@ -62,6 +65,9 @@ export function startTower(root: HTMLElement) {
     people.workers()
     application.draw()
     const fronts: [number, number[]][] = [[8, [1, 0, 1]], [104, [0, 1, 0]], [200, [1, 1, 0]]]
+    // A sent note flies from the door to the dark window, which then lights.
+    const flight = noteAt === null ? 0 : stage.calm ? 1 : Math.max(0, Math.min(1, (stage.clock - noteAt - 0.25) / 1.3))
+    if (flight === 1) fronts[2][1][2] = 1
     fronts.forEach(([top, lit], i) => {
       const alpha = 1 - stage.openness(i + 1)
       if (alpha <= 0) return
@@ -77,6 +83,15 @@ export function startTower(root: HTMLElement) {
     })
     r(-90, 8, 6, 384, '#3f486b')
     r(84, 8, 6, 384, '#3f486b')
+    if (flight > 0 && flight < 1) {
+      const x = Math.round(50 * flight)
+      const y = Math.round(350 - 102 * flight - Math.sin(Math.PI * flight) * 22)
+      r(x - 8, y - 5, 16, 11, '#05070d')
+      r(x - 7, y - 4, 14, 9, '#f6ead7')
+      r(x - 5, y - 3, 3, 1, '#c9b99b')
+      r(x + 2, y - 3, 3, 1, '#c9b99b')
+      r(x - 2, y - 1, 4, 3, '#d9452b')
+    }
     // Street and lamp.
     r(-400, 392, 800, 60, '#0b1020')
     r(-400, 392, 800, 2, '#2c3550')
@@ -133,6 +148,13 @@ export function startTower(root: HTMLElement) {
       stops.forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.go) === now)))
       choose('')
     }
+
+    // "Me!", pointing at the photo on the table.
+    tag.style.left = `${Math.round(stage.cx + 56) * stage.S}px`
+    tag.style.top = `${Math.round(-38 - stage.camY) * stage.S}px`
+    tag.style.fontSize = `${6 * stage.S}px`
+    tag.style.opacity = String(ui)
+    tag.style.visibility = ui > 0 ? 'visible' : 'hidden'
 
     // Speech bubble, neon sign and stamp.
     const near = Math.max(0, Math.min(1, 1 - Math.abs(stage.current - now) * 5))
@@ -256,6 +278,9 @@ export function startTower(root: HTMLElement) {
     draw()
   })
   on(skip, 'click', intro.land)
+  on(root, 'tower:note', () => {
+    noteAt = stage.clock
+  })
   on($('.brand'), 'click', () => {
     if (stage.calm) return
     window.scrollTo({ top: 0, behavior: 'instant' })

@@ -25,11 +25,6 @@
 .tower a.alt:hover { color: var(--gold); }
 .tower .send { background: var(--data); box-shadow: 4px 4px 0 #1f6654; }
 .tower .send:disabled { opacity: .6; cursor: default; }
-.tower .contact-list { font: 16px/1.55 var(--body); }
-.tower .contact-list li { padding: 11px 0; border-top-width: 2px; }
-.tower .me { display: flex; align-items: center; gap: 14px; margin: 18px 0 4px; }
-.tower .me img { width: 100px; height: 130px; object-fit: cover; border: 3px solid var(--gold); }
-.tower .me p { margin: 0; }
 
 .tower .lift { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
 .tower .lift button { width: 44px; height: 44px; border: 2px solid #5a5f73; background: rgba(11, 14, 23, .75); color: var(--muted); font: 14px Silkscreen, monospace; }
@@ -46,10 +41,50 @@
 .tower .say.up { transform: translate(-100%, 0); max-width: 260px; }
 .tower .say.up::after { left: auto; right: 18px; top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #f6ead7; }
 
+.tower .builds { display: flex; flex-wrap: wrap; gap: 6px 0; max-width: 390px; margin: 18px 0 0; padding: 0; list-style: none; font: 13px Silkscreen, monospace; }
+.tower .builds li:not(:last-child)::after { content: '·'; margin: 0 9px; color: var(--gold); }
+
+.tower .metag { position: absolute; display: flex; align-items: center; gap: .3em; pointer-events: none; transform: translateY(-50%); animation: nudge .9s steps(4) infinite alternate; }
+.tower .metag svg { width: 1.67em; height: 1.17em; fill: #f6ead7; }
+.tower .metag span { padding: 0 .35em .1em; font: 700 1em/1.3 'Pixelify Sans', monospace; background: #f6ead7; color: #14121a; box-shadow: 3px 3px 0 rgba(0, 0, 0, .45); }
+@keyframes nudge { to { transform: translate(.4em, -50%); } }
+
+/* The ground floor call to action: a glowing button and an arrow nudging at it. */
+.tower .hello { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.tower .hello-button { padding: 17px 20px; font-size: 16px; animation: glow 1.6s ease-in-out infinite alternate; }
+.tower .hello-arrow { flex: none; width: 50px; height: 35px; fill: var(--gold); animation: poke .7s steps(4) infinite alternate; }
+@keyframes glow { from { box-shadow: 4px 4px 0 #6e4a30, 0 0 0 0 rgba(233, 188, 118, .25); } to { box-shadow: 4px 4px 0 #6e4a30, 0 0 26px 6px rgba(233, 188, 118, .55); } }
+@keyframes poke { to { transform: translateX(10px); } }
+
+/* The front desk: a note form over the scene. */
+.tower .desk { width: 504px; max-width: 100%; max-height: calc(100dvh - 32px); margin: auto auto auto 56px; padding: 26px 28px 22px; overflow-y: auto; overscroll-behavior: contain; color: var(--text); background: #111627; border: 2px solid #5a5f73; box-shadow: 8px 8px 0 rgba(0, 0, 0, .45); }
+.tower .desk::backdrop { background: rgba(5, 7, 13, .2); }
+.tower .desk h2 { font-size: 34px; }
+.tower .desk .desk-intro { margin-top: 10px; }
+.tower .desk-close { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border: 2px solid #5a5f73; background: transparent; color: var(--muted); font: 16px Silkscreen, monospace; }
+/* Only the desk while it is open. */
+.tower .view:has(.desk[open]) :is(.panel, .say) { visibility: hidden !important; }
+html:has(.tower .desk[open]) { overflow: hidden; scrollbar-gutter: stable; }
+@media (orientation: portrait) {
+  .tower .desk { width: 100%; max-height: 88dvh; margin: auto 0 0; padding: 18px 18px 16px; border-width: 2px 0 0; }
+  .tower .desk h2 { font-size: 26px; }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  .tower .desk .desk-intro { display: none; }
+  .tower .desk .lead textarea { height: 62px; }
+  .tower .desk .lead-send { margin-top: 12px; }
+  .tower .desk .socials { margin-top: 12px; padding-top: 10px; }
+}
+
 .tower .shade { display: none; }
 .tower .port .shade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(transparent, rgba(9, 12, 22, .92) 16%); }
 .tower .port .panel { left: 20px; right: 20px; width: auto; margin-top: 6px; }
 .tower .port h1 { font-size: 38px; }
+.tower .port .builds { margin-top: 10px; font-size: 11px; }
+.tower .port .hello { gap: 8px; margin-top: 14px; }
+.tower .port .hello-button { padding: 13px 10px; font-size: 13px; }
+.tower .port .hello-arrow { width: 30px; height: 21px; }
+.tower .port .hint { margin-top: 12px; }
 .tower .port h2 { font-size: 30px; }
 .tower .port p { font-size: 15px; margin-top: 8px; line-height: 1.45; }
 .tower .port .kicker { font-size: 11px; margin-bottom: 6px; }
@@ -58,10 +93,6 @@
 .tower .port .info { min-height: 42px; margin-top: 6px; }
 .tower .port .actions { gap: 10px 8px; margin-top: 8px; }
 .tower .port .go { padding: 9px 12px; font-size: 12px; }
-.tower .port .contact-list { font-size: 14px; }
-.tower .port .contact-list li { padding: 7px 0; }
-.tower .port .me { margin: 8px 0 6px; }
-.tower .port .me img { width: 64px; height: 83px; }
 .tower .port .say { font-size: 10px; padding: 6px 9px; max-width: 200px; }
 .tower .port .brand { left: 16px; top: 16px; font-size: 17px; }
 .tower .port .simple { left: auto; right: 14px; bottom: auto; top: 12px; }
@@ -74,4 +105,10 @@
   .tower .port .panel { margin-top: 2px; }
   .tower .port .info { min-height: 36px; font-size: 13px; line-height: 1.35; }
   .tower .port .say.up { display: none; }
+  .tower .port .builds { margin-top: 6px; }
+  .tower .port .hint { margin-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower .metag, .tower .hello-button, .tower .hello-arrow { animation: none; }
 }
