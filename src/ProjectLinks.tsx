@@ -1,6 +1,4 @@
-type Props = { liveUrl: string | null; codeUrl: string | null }
-
-export function ProjectLinks({ liveUrl, codeUrl }: Props) {
+export function ProjectLinks({ liveUrl }: { liveUrl: string | null }) {
   return (
     <div className="links">
       {liveUrl ? (
@@ -8,7 +6,6 @@ export function ProjectLinks({ liveUrl, codeUrl }: Props) {
       ) : (
         <span className="button button-pending">Live link coming</span>
       )}
-      {codeUrl && <a className="button button-outline" href={codeUrl} target="_blank" rel="noreferrer">Code</a>}
     </div>
   )
 }

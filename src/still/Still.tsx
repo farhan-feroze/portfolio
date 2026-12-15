@@ -12,21 +12,23 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
     <main className="still">
       <header className="wrap still-header">
         <div className="brand">
-          Farhan<span> / Software engineer</span>
+          Farhan<span>.dev</span>
         </div>
         <nav>
-          <button className="quiet" onClick={onFullEffects}>Back to the tower</button>
+          <button className="button button-outline" onClick={onFullEffects}>Back to the tower</button>
           <a href="#work">Work</a>
           <a className="button button-outline" href="#contact">Contact</a>
         </nav>
       </header>
 
+      <div className="rain">
       <section className="wrap hero">
         <div>
+          <div className="kicker hero-kicker">Farhan · Software engineer</div>
           <h1>
-            Good on the surface.
+            Rain outside.
             <br />
-            <em>Solid underneath.</em>
+            <em>No leaks inside.</em>
           </h1>
           <p>I design and build software that looks sharp and keeps working: websites, web apps, SaaS products, iOS and Android apps, and more.</p>
           <div className="links">
@@ -35,9 +37,11 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
           </div>
         </div>
         <div className="hero-shot">
+          <div className="sign" aria-hidden="true">Farhan.dev</div>
           <img src={projects.porchlight.image} alt="Porchlight Apply home page" width="1280" height="800" />
         </div>
       </section>
+      </div>
 
       <TakeApart />
       <XRay />
@@ -46,7 +50,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
         <div className="wrap split">
           <img className="split-shot" src={projects.atelier.image} alt="Atelier Calce home page" width="1280" height="800" loading="lazy" />
           <div>
-            <div className="kicker">02 / {projects.atelier.name}</div>
+            <div className="kicker">Floor 2 / {projects.atelier.name}</div>
             <h2>A studio site that moves.</h2>
             <ul className="facts">
               <li><b>Motion</b>: scroll fades and an entrance, calm if motion is turned off</li>
@@ -62,7 +66,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
         <div className="wrap split split-reverse">
           <img className="split-shot" src={projects.oven.image} alt="Oven to Orders sales page" width="1280" height="800" loading="lazy" />
           <div>
-            <div className="kicker">03 / {projects.oven.name}</div>
+            <div className="kicker">Floor 1 / {projects.oven.name}</div>
             <h2>A page built to sell.</h2>
             <ul className="facts">
               <li><b>Hook</b>: names the problem in the first screen</li>
@@ -77,7 +81,8 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
       <section className="band band-contact" id="contact">
         <div className="wrap contact">
           <div>
-            <h2>Let's build yours.</h2>
+            <div className="kicker hero-kicker">Ground floor</div>
+            <h2>Come in out of the rain.</h2>
             <p>Bring me the problem. A few lines is enough to start.</p>
             <LeadForm sentTitle="Got your note." />
             <Socials />

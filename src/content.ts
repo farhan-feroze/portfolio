@@ -11,7 +11,6 @@ export const contact = {
 
 /** Links shown with the form. A `null` url shows a placeholder. */
 export const socials: { label: string; url: string | null }[] = [
-  { label: 'GitHub', url: 'https://github.com/farhan-feroze' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/farhan-feroz-7a834a226/' },
   { label: 'Email', url: `mailto:${contact.email}` },
 ]
@@ -25,19 +24,16 @@ export const projects = {
   porchlight: {
     name: 'Porchlight Apply',
     liveUrl: 'https://porchlight-apply.vercel.app' as string | null,
-    codeUrl: null as string | null,
     image: 'img/porchlight.webp',
   },
   atelier: {
     name: 'Atelier Calce',
     liveUrl: 'https://farhan-feroze.github.io/atelier-calce/' as string | null,
-    codeUrl: 'https://github.com/farhan-feroze/atelier-calce',
     image: 'img/atelier.webp',
   },
   oven: {
     name: 'Oven to Orders',
     liveUrl: 'https://ovens-to-order.netlify.app/' as string | null,
-    codeUrl: null as string | null,
     image: 'img/oven.webp',
   },
 }

@@ -21,7 +21,7 @@ export function TakeApart() {
       <div className="wrap">
         <div className="work-head">
           <div>
-            <div className="kicker">01 / {projects.porchlight.name}</div>
+            <div className="kicker">Floor 3 / {projects.porchlight.name}</div>
             <h2>Take it apart.</h2>
             <p>A rental application portal: apply, upload documents, pay the fee, get reviewed by a person.</p>
           </div>
