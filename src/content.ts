@@ -28,7 +28,7 @@ export const projects = {
   },
   atelier: {
     name: 'Atelier Calce',
-    liveUrl: 'https://farhan-feroze.github.io/atelier-calce/' as string | null,
+    liveUrl: 'https://atelier-calce.netlify.app/' as string | null,
     image: 'img/atelier.webp',
   },
   oven: {
