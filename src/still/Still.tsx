@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { photo, projects } from '../content'
 import { LeadForm } from '../LeadForm'
 import { ProjectLinks } from '../ProjectLinks'
@@ -16,6 +15,7 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
           Farhan<span> / Software engineer</span>
         </div>
         <nav>
+          <button className="quiet" onClick={onFullEffects}>Back to the tower</button>
           <a href="#work">Work</a>
           <a className="button button-outline" href="#contact">Contact</a>
         </nav>
@@ -81,19 +81,11 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
             <p>Bring me the problem. A few lines is enough to start.</p>
             <LeadForm sentTitle="Got your note." />
             <Socials />
-            <FullEffectsButton onClick={onFullEffects} />
+            <button className="quiet" onClick={onFullEffects}>Back to the tower</button>
           </div>
           <img src={photo} alt="Farhan" width="720" height="936" loading="lazy" />
         </div>
       </section>
     </main>
-  )
-}
-
-/** Hidden from visitors who asked their system for less motion. */
-function FullEffectsButton({ onClick }: { onClick: () => void }) {
-  const [calm] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  return calm ? null : (
-    <button className="quiet" onClick={onClick}>View with full effects</button>
   )
 }

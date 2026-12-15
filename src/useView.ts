@@ -1,62 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export type View = 'tower' | 'still'
 
 const STORAGE_KEY = 'view'
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
-// A phone on its side is too short for the tower's text to stay readable.
-const SHORT_LANDSCAPE = '(orientation: landscape) and (max-height: 500px)'
 
-type DeviceHints = Navigator & {
-  deviceMemory?: number
-  connection?: { saveData?: boolean }
-}
-
-function isWeakDevice() {
-  const device = navigator as DeviceHints
-  return (
-    (device.deviceMemory ?? 8) <= 2 ||
-    (device.hardwareConcurrency || 8) <= 2 ||
-    device.connection?.saveData === true
-  )
-}
-
-function automaticView(): View {
-  const still =
-    matchMedia(REDUCED_MOTION).matches || matchMedia(SHORT_LANDSCAPE).matches || isWeakDevice()
-  return still ? 'still' : 'tower'
-}
-
-/** The visitor's own choice: `?view=` in the address, or the last button they pressed. */
-function chosenView(): View | null {
+/**
+ * The tower is the site on every screen and device; it stays still for visitors
+ * who asked for less motion. The simple view is only ever the visitor's choice,
+ * made with `?view=still` or the button, and it lasts for that tab.
+ */
+function chosenView(): View {
   const value = new URLSearchParams(location.search).get('view') ?? readStorage()
-  return value === 'tower' || value === 'still' ? value : null
+  return value === 'still' ? 'still' : 'tower'
 }
 
 // Storage can be blocked (private modes, strict settings); the site must still load.
 function readStorage() {
   try {
-    return localStorage.getItem(STORAGE_KEY)
+    return sessionStorage.getItem(STORAGE_KEY)
   } catch {
     return null
   }
 }
 
 export function useView() {
-  const [view, setView] = useState<View>(() => chosenView() ?? automaticView())
-
-  useEffect(() => {
-    const queries = [matchMedia(REDUCED_MOTION), matchMedia(SHORT_LANDSCAPE)]
-    const update = () => setView(chosenView() ?? automaticView())
-    queries.forEach((q) => q.addEventListener('change', update))
-    return () => queries.forEach((q) => q.removeEventListener('change', update))
-  }, [])
+  const [view, setView] = useState<View>(chosenView)
 
   const choose = (next: View) => {
     try {
-      localStorage.setItem(STORAGE_KEY, next)
+      sessionStorage.setItem(STORAGE_KEY, next)
     } catch {
-      // The choice then lasts for this visit only.
+      // The choice then lasts until the page is reloaded.
     }
     const url = new URL(location.href)
     url.searchParams.delete('view')

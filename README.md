@@ -26,10 +26,9 @@ can serve.
 
 ## Two views
 
-The tower is the default. Visitors get the simple view, an ordinary scrolling
-page, if their system asks for reduced motion, the device is low on memory or
-processor cores, data saver is on, or a phone is held sideways. They can switch
-by button, and `?view=tower` or `?view=still` forces one for testing.
+The tower is the site on every screen; with reduced motion it stays still. The
+simple view, an ordinary scrolling page, is only shown when a visitor picks it
+(the button, or `?view=still`), and only for that tab.
 
 ## The tower
 

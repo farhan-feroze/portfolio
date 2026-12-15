@@ -3,8 +3,8 @@
 .tower canvas { display: block; image-rendering: pixelated; }
 .tower .shot { position: absolute; object-fit: cover; cursor: pointer; }
 .tower h1, .tower h2 { font-family: 'Pixelify Sans', monospace; font-weight: 700; letter-spacing: 0; line-height: 1.05; }
-.tower h1 { font-size: 54px; }
-.tower h2 { font-size: 44px; }
+.tower h1 { font-size: min(54px, calc(var(--column, 480px) * .112)); }
+.tower h2 { font-size: min(44px, calc(var(--column, 480px) * .093)); }
 .tower p { margin: 14px 0 0; }
 .tower .gold { color: var(--gold); }
 .tower .clay { color: var(--atelier); }
@@ -12,8 +12,7 @@
 .tower .kicker { font-family: Silkscreen, monospace; font-size: 14px; margin-bottom: 10px; }
 .tower .hint { margin-top: 22px; color: #9ea2b3; }
 
-.tower .panel { position: absolute; left: 80px; top: 50%; width: 440px; margin-top: -190px; }
-.tower .panel[data-p='0'], .tower .panel[data-p='4'] { width: 480px; }
+.tower .panel { position: absolute; left: var(--left, 80px); top: 50%; width: var(--column, 480px); translate: 0 -50%; transform-origin: left center; }
 .tower .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .tower .chip { font-size: 15px; background: transparent; border: 2px solid #5a5f73; padding: 7px 14px; }
 .tower .chip[aria-pressed='true'] { background: #f2f2f0; color: #0b0e17; border-color: #f2f2f0; }
@@ -29,8 +28,8 @@
 .tower .lift { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
 .tower .lift button { width: 44px; height: 44px; border: 2px solid #5a5f73; background: rgba(11, 14, 23, .75); color: var(--muted); font: 14px Silkscreen, monospace; }
 .tower .lift button[aria-current='true'] { background: var(--gold); border-color: var(--gold); color: #0b0e17; }
-.tower .brand { position: absolute; left: 80px; top: 28px; border: 0; padding: 0; background: none; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; }
-.tower .simple { position: absolute; left: 80px; bottom: 20px; }
+.tower .brand { position: absolute; left: var(--left, 80px); top: 28px; border: 0; padding: 0; background: none; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; }
+.tower .simple { position: absolute; left: var(--left, 80px); bottom: 20px; }
 .tower .skip { position: absolute; right: 28px; bottom: 24px; font: 13px Silkscreen, monospace; background: rgba(11, 14, 23, .75); border: 2px solid #5a5f73; padding: 8px 14px; }
 .tower .skip[hidden] { display: none; }
 
@@ -78,7 +77,7 @@ html:has(.tower .desk[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .tower .shade { display: none; }
 .tower .port .shade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(transparent, rgba(9, 12, 22, .92) 16%); }
-.tower .port .panel { left: 20px; right: 20px; width: auto; margin-top: 6px; }
+.tower .port .panel { left: 0; right: 0; width: auto; max-width: 560px; margin: 6px auto 0; padding: 0 20px; translate: none; transform-origin: center top; }
 .tower .port h1 { font-size: 38px; }
 .tower .port .builds { margin-top: 10px; font-size: 11px; }
 .tower .port .hello { gap: 8px; margin-top: 14px; }
@@ -107,6 +106,29 @@ html:has(.tower .desk[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .tower .port .say.up { display: none; }
   .tower .port .builds { margin-top: 6px; }
   .tower .port .hint { margin-top: 6px; }
+}
+
+/* Short and wide: a phone held sideways, or a browser with its tools open. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .tower h1 { font-size: 32px; }
+  .tower h2 { font-size: 26px; }
+  .tower p { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+  .tower .kicker { font-size: 11px; margin-bottom: 5px; }
+  .tower .lede, .tower .hint, .tower .say { display: none; }
+  .tower .chips { gap: 6px; margin-top: 8px; }
+  .tower .chip { font-size: 12px; padding: 4px 8px; }
+  .tower .info { min-height: 32px; font-size: 12px; }
+  .tower .actions { margin-top: 8px; gap: 8px; }
+  .tower .go { padding: 7px 10px; font-size: 11px; }
+  .tower .builds { margin-top: 8px; font-size: 11px; }
+  .tower .hello { margin-top: 12px; gap: 8px; }
+  .tower .hello-button { padding: 11px 12px; font-size: 12px; }
+  .tower .hello-arrow { width: 30px; height: 21px; }
+  .tower .socials { margin-top: 12px; padding-top: 10px; }
+  .tower .brand { top: 14px; font-size: 18px; }
+  .tower .simple { bottom: 6px; }
+  .tower .lift { right: 12px; gap: 4px; }
+  .tower .lift button { width: 36px; height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

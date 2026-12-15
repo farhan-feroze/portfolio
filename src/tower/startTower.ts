@@ -235,19 +235,37 @@ export function startTower(root: HTMLElement) {
     draw()
   }
 
+  // Words that are taller than the space they have are shrunk to fit it.
+  const shrink = () => {
+    const h = view.clientHeight
+    panels.forEach((el) => {
+      const room = stage.tall ? h - el.offsetTop - 54 : h - 112
+      el.style.scale = String(Math.min(1, room / el.offsetHeight))
+    })
+  }
+
   const fit = () => {
     const w = view.clientWidth
     const h = view.clientHeight
-    stage.tall = w < h
-    stage.S = Math.max(2, Math.floor(Math.min(w / (stage.tall ? 190 : 340), h / (stage.tall ? 400 : 200)) * 2) / 2)
+    // Words sit beside the tower when both fit, and under it when they don't.
+    const left = Math.round(Math.max(20, Math.min(80, w * 0.055)))
+    const column = Math.round(Math.max(280, Math.min(480, w * 0.36)))
+    const room = w - left - column - 70
+    stage.tall = w < h || room < (h < 500 ? 200 : 340)
+    const scale = stage.tall ? Math.min(w / 190, h / 400) : Math.min(room / 190, h / 200)
+    stage.S = Math.max(1, Math.floor(scale * 2) / 2)
     stage.W = Math.ceil(w / stage.S)
     stage.H = Math.ceil(h / stage.S)
     canvas.width = stage.W
     canvas.height = stage.H
     canvas.style.width = `${stage.W * stage.S}px`
     canvas.style.height = `${stage.H * stage.S}px`
-    stage.cx = Math.round(stage.tall ? stage.W / 2 : stage.W * 0.66)
+    // Beside the words, the tower is centred in the space that is left.
+    stage.cx = Math.round(stage.tall ? stage.W / 2 : (left + column + (w - left - column - 40) / 2) / stage.S)
+    view.style.setProperty('--left', `${left}px`)
+    view.style.setProperty('--column', `${column}px`)
     view.classList.toggle('port', stage.tall)
+    shrink()
     readScroll()
     draw()
   }
@@ -293,9 +311,13 @@ export function startTower(root: HTMLElement) {
 
   fit()
   raf = requestAnimationFrame(tick)
+  // Fonts arriving or a longer note change a panel's height.
+  const resized = new ResizeObserver(shrink)
+  panels.forEach((el) => resized.observe(el))
 
   return () => {
     cancelAnimationFrame(raf)
+    resized.disconnect()
     listeners.abort()
   }
 }

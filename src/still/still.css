@@ -14,7 +14,7 @@
 .dim { color: #9ea2b3; }
 
 .still-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
-.still-header nav { display: flex; gap: 28px; align-items: center; }
+.still-header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
 .still-header nav a:not(.button) { text-decoration: none; padding: 10px 0; }
 
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 120px; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
