@@ -6,7 +6,7 @@ export const contact = {
    * The Web3Forms access key that delivers the form to your inbox. It is safe
    * to publish. While it is `null` the form opens the visitor's email app instead.
    */
-  formKey: null as string | null,
+  formKey: 'b007ad6c-b717-4c8f-99be-a02a7449f0f1' as string | null,
 }
 
 /** Links shown with the form. A `null` url shows a placeholder. */
