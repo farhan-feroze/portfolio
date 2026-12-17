@@ -10,7 +10,7 @@ export class Stage {
   cx = 240
   camY = -40
   clock = 0
-  /** Scroll position as a floor number, 0 (roof) to 4 (front door), eased. */
+  /** Scroll position as a floor number, 0 (roof) to 5 (front door), eased. */
   current = 0
   level = -1
   readonly calm: boolean
@@ -23,8 +23,11 @@ export class Stage {
   /** A rectangle in world coordinates, snapped to whole pixels. */
   rect = (x: number, y: number, w: number, h: number, colour: string) => {
     this.g.fillStyle = colour
-    this.g.fillRect(Math.round(this.cx + x), Math.round(y - this.camY), Math.round(w), Math.round(h))
+    this.g.fillRect(Math.round(this.cx + x), Math.round(y + this.dy - this.camY), Math.round(w), Math.round(h))
   }
+
+  /** Added to every y while the roof is drawn, so it can sit above the top floor. */
+  dy = 0
 
   /** How far a floor's brick front has faded away, 0 to 1. */
   openness(floor: number) {

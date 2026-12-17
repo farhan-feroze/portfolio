@@ -122,7 +122,8 @@ export function createIntro(stage: Stage) {
     }
   };
 
-  const ROOF: Box[] = [
+  const UP = 96;
+  const RAW: Box[] = [
     // [x0, x1, y0, y1, z0, z1, top, front, side]
     [-90, -83, 0, 11, -120, 0, '#59628a', '#3f486b', '#343c5c'], [83, 90, 0, 11, -120, 0, '#59628a', '#3f486b', '#343c5c'],
     [-83, 83, 0, 9, -120, -113, '#59628a', '#3f486b', '#343c5c'],
@@ -139,33 +140,34 @@ export function createIntro(stage: Stage) {
     [-12, -7, 22, 27, 0, 5, '#f6ead7', '#e6dccb', '#c7b299'], [24, 26, 22, 70, -12, -10, '#8d8f96', '#8d8f96', '#8d8f96'],
     [30, 45, 0, 8, 2, 10, '#e6a066', '#d98c4a', '#b56f36']
   ];
+  const ROOF: Box[] = RAW.map(([x0, x1, y0, y1, ...rest]) => [x0, x1, y0 + UP, y1 + UP, ...rest] as Box);
 
   const umbrella = () => {
     const rim: Vec[] = []
     for (let i = 0; i < 10; i++) {
       const t = (i / 10) * Math.PI * 2;
-      rim.push([25 + Math.cos(t) * 33, 63, -4 + Math.sin(t) * 28]);
+      rim.push([25 + Math.cos(t) * 33, 63 + UP, -4 + Math.sin(t) * 28]);
     }
     rim.map((p, i) => ({ q: rim[(i + 1) % 10], p, i }))
-      .sort((m, n) => depth(n.p[0], 70, n.p[2]) - depth(m.p[0], 70, m.p[2]))
-      .forEach(({ p, q, i }) => poly([[25, 82, -4], p, q], i % 2 ? '#c99a52' : '#e9bc76'));
+      .sort((m, n) => depth(n.p[0], 70 + UP, n.p[2]) - depth(m.p[0], 70 + UP, m.p[2]))
+      .forEach(({ p, q, i }) => poly([[25, 82 + UP, -4], p, q], i % 2 ? '#c99a52' : '#e9bc76'));
   };
 
   const myTower = () => {
-    box(-90, 90, GROUND, 0, -120, 0, '#343c5c', '#2a2742', '#232039');
+    box(-90, 90, GROUND, UP, -120, 0, '#343c5c', '#2a2742', '#232039');
     if (camZ > 0) {
-      ([[8, [1, 0, 1]], [104, [0, 1, 0]], [200, [1, 1, 0]]] as [number, number[]][]).forEach(([top, lit]) => {
+      ([[-88, [0, 1, 1]], [8, [1, 0, 1]], [104, [0, 1, 0]], [200, [1, 1, 0]]] as [number, number[]][]).forEach(([top, lit]) => {
         [-68, -18, 32].forEach((x, i) => wallZ(x, x + 36, -(top + 72), -(top + 24), 0.5, lit[i] ? '#ffd48a' : '#141a30'));
       });
-      [104, 200, 296].forEach((y) => wallZ(-90, 90, -y, -(y - 6), 0.8, '#343c5c'));
+      [8, 104, 200, 296].forEach((y) => wallZ(-90, 90, -y, -(y - 6), 0.8, '#343c5c'));
       wallZ(-24, 24, GROUND, -326, 0.8, '#ffd48a');
-      wallZ(-46, 46, -27, -12, 0.8, '#1b4a48');
+      wallZ(-46, 46, 69, 84, 0.8, '#1b4a48');
     }
     [-90, 90].forEach((x) => {
       if ((x > 0 && camX <= x) || (x < 0 && camX >= x)) return;
-      for (let y = -360; y < -20; y += 48) [-96, -52].forEach((z) => wallX(z, z + 20, y, y + 22, x * 1.005, noise(y + z + x) > 0.5 ? '#ffd48a' : '#141a30'));
+      for (let y = -360; y < 76; y += 48) [-96, -52].forEach((z) => wallX(z, z + 20, y, y + 22, x * 1.005, noise(y + z + x) > 0.5 ? '#ffd48a' : '#141a30'));
     });
-    flat(-62, -40, -10, 30, 0.5, '#4f5d94'); flat(52, 74, -90, -60, 0.5, '#4f5d94');
+    flat(-62, -40, -10, 30, UP + 0.5, '#4f5d94'); flat(52, 74, -90, -60, UP + 0.5, '#4f5d94');
     ROOF.map((p) => ({ p, z: depth((p[0] + p[1]) / 2, (p[2] + p[3]) / 2, (p[4] + p[5]) / 2) }))
       .sort((m, n) => n.z - m.z)
       .forEach(({ p }) => box(...p));

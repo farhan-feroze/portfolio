@@ -13,6 +13,60 @@ export function createRooms(stage: Stage) {
   // The dark backing behind a wall screen; the screenshot sits on top.
   const screen = (top: number) => { r(8, top + 12, 70, 46, '#0b0e17'); r(9, top + 13, 68, 44, '#2a2f45'); };
 
+  /** M.I Enterprises: a chemical store with a periodic table on the wall. */
+  const store = () => {
+    const top = -88
+    shellRoom(top, '#b9cfc6', '#aec7bd', '#4a5a56'); screen(top)
+    // Hazard sign.
+    r(64, -86, 10, 9, '#e9bc76'); r(68, -84, 2, 4, '#2a2f45'); r(68, -79, 2, 1, '#2a2f45');
+
+    // The wall chart: one tile lights at a time, as on the site.
+    r(-42, -80, 46, 34, '#e9efec'); r(-41, -79, 44, 32, '#14332f');
+    const lit = stage.calm ? 7 : Math.floor(stage.clock * 1.6) % 20;
+    const kinds = ['#a9cdb8', '#3e8e7e', '#e4eef0', '#6fb5a3'];
+    for (let i = 0; i < 20; i++) {
+      const x = -39 + (i % 5) * 8, y = -77 + Math.floor(i / 5) * 7;
+      r(x, y, 7, 6, i === lit ? '#ffffff' : kinds[(i * 7 + (i >> 2)) % 4]);
+      r(x + 1, y + 1, 3, 1, i === lit ? '#e9bc76' : '#123b36'); r(x + 1, y + 3, 5, 1, i === lit ? '#e9bc76' : '#2f6f63');
+    }
+    r(-40, -78, 42, 1, '#2f6f63');
+    r(-42, -80, 46, 1, '#ffffff'); r(-42, -46, 46, 1, '#c3d0cb');
+
+    // Shelves of drums and cans.
+    r(-82, -50, 3, 52, '#4a5a56'); r(-45, -50, 3, 52, '#4a5a56');
+    const drum = (x: number, y: number, c: string) => { r(x, y - 12, 10, 12, c); r(x, y - 12, 10, 2, '#e9efec44'); r(x, y - 8, 10, 1, '#0b1f1d55'); r(x, y - 3, 10, 1, '#0b1f1d55'); r(x + 2, y - 7, 6, 3, '#f2f2f0'); r(x + 4, y - 6, 2, 1, '#d9452b'); };
+    const can = (x: number, y: number) => { r(x, y - 10, 10, 10, '#e9bc76'); r(x + 1, y - 13, 4, 3, '#c99a52'); r(x + 6, y - 12, 3, 2, '#2a2f45'); r(x + 2, y - 7, 6, 3, '#f2f2f0'); r(x + 3, y - 6, 4, 1, '#14332f'); };
+    ([[-34, 2], [-16, 0], [2, 1]] as const).forEach(([y, k]) => {
+      r(-81, y, 37, 2, '#6e7f7a');
+      [0, 1, 2].forEach((i) => {
+        const x = -79 + i * 11;
+        if ((i + k) % 3 === 0) can(x, y); else drum(x, y, ['#2f7f72', '#3f6ea8', '#6fb5a3', '#2f7f72'][(i + k + 1) % 4]);
+      });
+    });
+
+    // Lab bench with flasks and a beaker.
+    r(-14, -14, 44, 3, '#e4eef0'); r(-12, -11, 40, 13, '#5a6b66'); r(-12, -11, 40, 1, '#47564f');
+    r(-4, -6, 14, 8, '#47564f'); r(-3, -5, 12, 1, '#6f7f79');
+    const bubble = (x: number, y: number, n: number, c: string) => {
+      const k = stage.calm ? 2 : Math.floor((stage.clock * 5 + n * 2) % 6);
+      r(x, y - k, 1, 1, c);
+    };
+    // Flask one: green.
+    r(-6, -27, 4, 4, '#cfe3dc'); r(-9, -23, 10, 3, '#cfe3dc'); r(-11, -20, 14, 6, '#cfe3dc');
+    r(-10, -18, 12, 4, '#74dcc0'); r(-8, -22, 8, 1, '#74dcc0');
+    bubble(-8, -19, 0, '#d9fff5'); bubble(-4, -19, 1, '#d9fff5'); bubble(-1, -19, 2, '#d9fff5');
+    // Flask two: blue.
+    r(10, -27, 4, 4, '#cfe3dc'); r(7, -23, 10, 3, '#cfe3dc'); r(5, -20, 14, 6, '#cfe3dc');
+    r(6, -17, 12, 3, '#a3b4ff');
+    // Beaker.
+    r(21, -22, 9, 8, 'rgba(207,227,220,.55)'); r(22, -18, 7, 4, '#e9bc76'); r(21, -22, 9, 1, '#e9efec');
+
+    // Quote counter: a form, a pen and a phone.
+    r(32, -16, 36, 18, '#4a3524'); r(30, -18, 40, 3, '#d9b58a');
+    r(38, -30, 14, 12, '#f2f2f0'); r(40, -27, 10, 1, '#5a5f73'); r(40, -24, 8, 1, '#5a5f73'); r(40, -21, 10, 1, '#5a5f73'); r(46, -30, 2, 2, '#d9452b');
+    r(56, -28, 8, 10, '#2a2f45'); r(57, -27, 6, 7, '#74dcc0'); r(59, -24, 2, 2, '#14332f');
+  };
+
   const office = () => {
     shellRoom(8, '#1d4a39', '#19402f', '#7a5a3c'); screen(8);
     // Porch light.
@@ -83,5 +137,5 @@ export function createRooms(stage: Stage) {
     });
   };
 
-  return { office, studio, bakery, lobby, brickFront }
+  return { store, office, studio, bakery, lobby, brickFront }
 }

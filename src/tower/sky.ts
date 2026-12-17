@@ -1,3 +1,4 @@
+import { ROOF_DY } from './layout'
 import { noise, type Stage } from './stage'
 
 /** Everything outdoors: sky, distant city, rain and splashes. */
@@ -40,8 +41,8 @@ export function createSky(stage: Stage) {
       const fall = (d.y * (stage.H + 20) + stage.clock * 150 * d.s) % (stage.H + 20) - 10;
       const x = ((d.x * (stage.W + 60) - fall * 0.25) % (stage.W + 60) + stage.W + 60) % (stage.W + 60) - 10;
       const wx = x - stage.cx, wy = fall + stage.camY;
-      const indoors = front && wx > -90 && wx < 90 && wy > 2;
-      if (indoors || (front && dry(wx, wy))) return;
+      const indoors = front && wx > -90 && wx < 90 && wy > ROOF_DY + 2;
+      if (indoors || (front && dry(wx, wy - ROOF_DY))) return;
       stage.g.fillStyle = front ? 'rgba(174,196,255,.62)' : 'rgba(132,152,210,.30)';
       stage.g.fillRect(Math.round(x), Math.round(fall), 1, front ? 5 : 3);
       stage.g.fillRect(Math.round(x) - 1, Math.round(fall) + (front ? 5 : 3), 1, 2);

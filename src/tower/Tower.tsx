@@ -8,6 +8,7 @@ import './tower.css'
 
 const FLOORS = [
   ['R', 'Roof'],
+  ['4', projects.mi.name],
   ['3', projects.porchlight.name],
   ['2', projects.atelier.name],
   ['1', projects.oven.name],
@@ -58,9 +59,10 @@ export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
       <div className="view">
         <canvas role="img" aria-label="A tower in the rain. On the roof, Farhan codes under an umbrella." />
         <img className="shot" data-shot="photo" src={photo} alt="Farhan's photo on the table" />
-        <img className="shot" data-shot="1" src={projects.porchlight.image} alt={projects.porchlight.name} />
-        <img className="shot" data-shot="2" src={projects.atelier.image} alt={projects.atelier.name} />
-        <img className="shot" data-shot="3" src={projects.oven.image} alt={projects.oven.name} />
+        <img className="shot" data-shot="1" src={projects.mi.image} alt={projects.mi.name} />
+        <img className="shot" data-shot="2" src={projects.porchlight.image} alt={projects.porchlight.name} />
+        <img className="shot" data-shot="3" src={projects.atelier.image} alt={projects.atelier.name} />
+        <img className="shot" data-shot="4" src={projects.oven.image} alt={projects.oven.name} />
         <div className="neon" aria-hidden="true">Farhan.dev</div>
         <div className="stamp" aria-hidden="true">RECEIVED</div>
         <div className="say" />
@@ -88,37 +90,47 @@ export function Tower({ onSimpleView }: { onSimpleView: () => void }) {
         </section>
 
         <section className="panel" data-p="1">
-          <div className="kicker gold">01 / {projects.porchlight.name}</div>
+          <div className="kicker sage">01 / {projects.mi.name}</div>
+          <h2>The chemical store.</h2>
+          <p className="lede">A supplier’s site built around the periodic table. Tap something in the room.</p>
+          <Chips floor={1} />
+          <div className="actions">
+            <Links {...projects.mi} />
+          </div>
+        </section>
+
+        <section className="panel" data-p="2">
+          <div className="kicker gold">02 / {projects.porchlight.name}</div>
           <h2>The leasing office.</h2>
           <p className="lede">A rental application, start to finish. Tap something in the room.</p>
-          <Chips floor={1} />
+          <Chips floor={2} />
           <div className="actions">
             <button className="go send" data-send>Send an application</button>
             <Links {...projects.porchlight} />
           </div>
         </section>
 
-        <section className="panel" data-p="2">
-          <div className="kicker clay">02 / {projects.atelier.name}</div>
+        <section className="panel" data-p="3">
+          <div className="kicker clay">03 / {projects.atelier.name}</div>
           <h2>The plaster studio.</h2>
           <p className="lede">A studio site that moves.</p>
-          <Chips floor={2} />
+          <Chips floor={3} />
           <div className="actions">
             <Links {...projects.atelier} />
           </div>
         </section>
 
-        <section className="panel" data-p="3">
-          <div className="kicker coral">03 / {projects.oven.name}</div>
+        <section className="panel" data-p="4">
+          <div className="kicker coral">04 / {projects.oven.name}</div>
           <h2>The bakery.</h2>
           <p className="lede">A page built to sell.</p>
-          <Chips floor={3} />
+          <Chips floor={4} />
           <div className="actions">
             <Links {...projects.oven} />
           </div>
         </section>
 
-        <section className="panel" data-p="4">
+        <section className="panel" data-p="5">
           <div className="kicker gold">Ground floor</div>
           <h2>Come in out of the rain.</h2>
           <p>Bring me the problem. A few lines is enough to start.</p>

@@ -16,6 +16,7 @@
 .still .band-contact::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: repeating-linear-gradient(90deg, #d9452b 0 24px, #f6ead7 24px 48px); }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .band { padding: 96px 0; }
+.band-mi { background: #12282b; }
 .band-work { background: #0c1c19; }
 .band-xray { background: #0e1730; }
 .band-atelier { background: #1d1613; }
@@ -24,6 +25,7 @@
 .still h2 { font-size: clamp(32px, 5vw, 48px); }
 .still .kicker { font-size: 13px; margin-bottom: 8px; }
 .band-work .kicker { color: var(--gold); }
+.band-mi .kicker, .band-mi b { color: #a9cdb8; }
 .band-atelier .kicker, .band-atelier b { color: var(--atelier); }
 .band-oven .kicker, .band-oven b { color: var(--oven); }
 .dim { color: #9ea2b3; }

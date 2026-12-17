@@ -1,4 +1,4 @@
-import { FLOOR } from './layout'
+import { FLOOR, LAST } from './layout'
 import type { Stage } from './stage'
 
 /** Small figures: the developer riding the lift, and the people at work. */
@@ -13,7 +13,7 @@ export function createPeople(stage: Stage) {
   };
 
   const liftY = () => {
-    const i = Math.min(3, Math.floor(stage.current));
+    const i = Math.min(LAST - 1, Math.floor(stage.current));
     let f = Math.max(0, Math.min(1, (stage.current - i - 0.15) / 0.7));
     f = f * f * (3 - 2 * f);
     return FLOOR[i] + (FLOOR[i + 1] - FLOOR[i]) * f;
@@ -32,6 +32,12 @@ export function createPeople(stage: Stage) {
   };
 
   const workers = () => {
+    // Chemist in a white coat, checking stock against a clipboard.
+    const tick = stage.calm ? 0 : Math.floor(stage.clock * 2) % 2;
+    person(-34, 2, '#f2f2f0', '#d9d9df', '#4a3524', '#2a2f45');
+    r(-31, -28, 8, 3, '#3e8e7e'); r(-24, -20, 4, 3, '#f2f2f0'); r(-22, -19, 2, 2, '#c98f68');
+    r(-21, -24, 7, 11, '#e9bc76'); r(-20, -23, 5, 9, '#f2f2f0'); r(-19, -21, 3, 1, '#5a5f73'); r(-19, -18, 3, 1, '#5a5f73');
+    if (tick) r(-16, -24, 1, 3, '#d9452b');
     // Plasterer up the ladder.
     const sweep = stage.calm ? 0 : Math.round(Math.sin(stage.clock * 3) * 6);
     person(-11, 174, '#e6dccb', '#c7b299', '#6e4a30', '#6f6a66');

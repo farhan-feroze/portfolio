@@ -21,6 +21,11 @@ export const builds = ['Websites', 'Web apps', 'SaaS products', 'iOS apps', 'And
 export const needs = ['Website', 'Web app', 'SaaS product', 'iOS / Android app', 'Something else']
 
 export const projects = {
+  mi: {
+    name: 'M.I Enterprises',
+    liveUrl: 'https://mi-enterprises-cyan.vercel.app/' as string | null,
+    image: 'img/mi.webp',
+  },
   porchlight: {
     name: 'Porchlight Apply',
     liveUrl: 'https://porchlight-apply.vercel.app' as string | null,

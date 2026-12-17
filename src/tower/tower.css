@@ -1,4 +1,4 @@
-.tower { position: relative; height: calc(100vh + 4200px); height: calc(100dvh + 4200px); background: #0b0e17; font-size: 17px; }
+.tower { position: relative; height: calc(100vh + 5250px); height: calc(100dvh + 5250px); background: #0b0e17; font-size: 17px; }
 .tower .view { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
 .tower canvas { display: block; image-rendering: pixelated; }
 .tower .shot { position: absolute; object-fit: cover; cursor: pointer; }
@@ -9,6 +9,7 @@
 .tower .gold { color: var(--gold); }
 .tower .clay { color: var(--atelier); }
 .tower .coral { color: var(--oven); }
+.tower .sage { color: #a9cdb8; }
 .tower .kicker { font-family: Silkscreen, monospace; font-size: 14px; margin-bottom: 10px; }
 .tower .hint { margin-top: 22px; color: #9ea2b3; }
 

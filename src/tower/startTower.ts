@@ -1,13 +1,13 @@
 import { createApplication } from './application'
 import { createIntro } from './intro'
-import { FLOOR, FOCUS, SAY, SPOTS, TINT } from './layout'
+import { FLOOR, FOCUS, LAST, ROOF_DY, SAY, SPOTS, TINT, roomTop } from './layout'
 import { createPeople } from './people'
 import { createRoof } from './roof'
 import { createRooms } from './rooms'
 import { createSky } from './sky'
 import { Stage } from './stage'
 
-const SCREEN_SPOTS = ['interface', 'motion', 'hook']
+const SCREEN_SPOTS = ['screen', 'interface', 'motion', 'hook']
 
 /**
  * Runs the tower inside the markup rendered by `Tower`. Moving things are drawn
@@ -39,7 +39,7 @@ export function startTower(root: HTMLElement) {
   const application = createApplication(stage, {
     person: people.person,
     button: send,
-    caption: $('[data-info="1"]'),
+    caption: $('[data-info="2"]'),
     clearChoice: () => choose(''),
   })
 
@@ -58,16 +58,17 @@ export function startTower(root: HTMLElement) {
 
   // ---- canvas ----
   const tower = () => {
+    rooms.store()
     rooms.office()
     rooms.studio()
     rooms.bakery()
     rooms.lobby()
     people.workers()
     application.draw()
-    const fronts: [number, number[]][] = [[8, [1, 0, 1]], [104, [0, 1, 0]], [200, [1, 1, 0]]]
+    const fronts: [number, number[]][] = [[-88, [0, 1, 1]], [8, [1, 0, 1]], [104, [0, 1, 0]], [200, [1, 1, 0]]]
     // A sent note flies from the door to the dark window, which then lights.
     const flight = noteAt === null ? 0 : stage.calm ? 1 : Math.max(0, Math.min(1, (stage.clock - noteAt - 0.25) / 1.3))
-    if (flight === 1) fronts[2][1][2] = 1
+    if (flight === 1) fronts[3][1][2] = 1
     fronts.forEach(([top, lit], i) => {
       const alpha = 1 - stage.openness(i + 1)
       if (alpha <= 0) return
@@ -77,12 +78,12 @@ export function startTower(root: HTMLElement) {
     })
     const r = stage.rect
     // Slabs and side walls.
-    ;[104, 200, 296].forEach((y) => {
+    ;[8, 104, 200, 296].forEach((y) => {
       r(-90, y - 6, 180, 6, '#343c5c')
       r(-90, y - 6, 180, 1, '#4b5478')
     })
-    r(-90, 8, 6, 384, '#3f486b')
-    r(84, 8, 6, 384, '#3f486b')
+    r(-90, -88, 6, 480, '#3f486b')
+    r(84, -88, 6, 480, '#3f486b')
     if (flight > 0 && flight < 1) {
       const x = Math.round(50 * flight)
       const y = Math.round(350 - 102 * flight - Math.sin(Math.PI * flight) * 22)
@@ -128,9 +129,9 @@ export function startTower(root: HTMLElement) {
 
   const overlays = (ui: number) => {
     shots.forEach((el) => {
-      if (el.dataset.shot === 'photo') return place(el, 33, -51, 20, 26, ui)
+      if (el.dataset.shot === 'photo') return place(el, 33, -51 + ROOF_DY, 20, 26, ui)
       const floor = Number(el.dataset.shot)
-      place(el, 11, 8 + (floor - 1) * 96 + 15, 64, 40, stage.openness(floor))
+      place(el, 11, roomTop(floor) + 15, 64, 40, stage.openness(floor))
     })
 
     panels.forEach((el) => {
@@ -151,7 +152,7 @@ export function startTower(root: HTMLElement) {
 
     // "Me!", pointing at the photo on the table.
     tag.style.left = `${Math.round(stage.cx + 56) * stage.S}px`
-    tag.style.top = `${Math.round(-38 - stage.camY) * stage.S}px`
+    tag.style.top = `${Math.round(-38 + ROOF_DY - stage.camY) * stage.S}px`
     tag.style.fontSize = `${6 * stage.S}px`
     tag.style.opacity = String(ui)
     tag.style.visibility = ui > 0 ? 'visible' : 'hidden'
@@ -162,11 +163,11 @@ export function startTower(root: HTMLElement) {
     bubble.classList.toggle('up', now > 0)
     bubble.style.opacity = String(near * ui)
     bubble.style.left = `${Math.round(stage.cx + (now ? 84 : -28)) * stage.S}px`
-    bubble.style.top = `${Math.round((now ? FLOOR[now] + 7 : -90) - stage.camY) * stage.S}px`
+    bubble.style.top = `${Math.round((now ? FLOOR[now] + 7 : -90 + ROOF_DY) - stage.camY) * stage.S}px`
     const flicker = !stage.calm && stage.clock % 7 > 6.7 && Math.floor(stage.clock * 24) % 2 ? 0.35 : 1
-    place(sign, -46, 12, 92, 15, (1 - stage.openness(1)) * flicker * ui)
+    place(sign, -46, -84, 92, 15, (1 - stage.openness(1)) * flicker * ui)
     sign.style.fontSize = `${11 * stage.S}px`
-    place(stamp, 18, 30, 50, 16, application.delivered() ? stage.openness(1) : 0)
+    place(stamp, 18, 30, 50, 16, application.delivered() ? stage.openness(2) : 0)
     stamp.style.fontSize = `${6 * stage.S}px`
 
     chrome.forEach((el) => {
@@ -178,7 +179,7 @@ export function startTower(root: HTMLElement) {
 
   const draw = () => {
     // Rest on each floor, ride between them.
-    const i = Math.min(3, Math.floor(stage.current))
+    const i = Math.min(LAST - 1, Math.floor(stage.current))
     let f = Math.max(0, Math.min(1, (stage.current - i - 0.15) / 0.7))
     f = f * f * (3 - 2 * f)
     const focus = FOCUS[i] + (FOCUS[i + 1] - FOCUS[i]) * f
@@ -187,9 +188,13 @@ export function startTower(root: HTMLElement) {
     sky.skyline()
     sky.rain(false)
     tower()
+    stage.dy = ROOF_DY
     roof.roofTop()
+    stage.dy = 0
     people.lift()
+    stage.dy = ROOF_DY
     sky.splashes()
+    stage.dy = 0
     brackets()
     sky.rain(true)
     // A soft, rare flash of lightning.
@@ -205,11 +210,11 @@ export function startTower(root: HTMLElement) {
   const range = () => root.offsetHeight - view.offsetHeight
   const readScroll = () => {
     const max = range()
-    target = max > 0 ? Math.max(0, Math.min(4, (-root.getBoundingClientRect().top / max) * 4)) : 0
+    target = max > 0 ? Math.max(0, Math.min(LAST, (-root.getBoundingClientRect().top / max) * LAST)) : 0
     if (target > 0.05) intro.land()
   }
   const goTo = (floor: number) => {
-    const top = root.getBoundingClientRect().top + window.scrollY + (range() * floor) / 4
+    const top = root.getBoundingClientRect().top + window.scrollY + (range() * floor) / LAST
     window.scrollTo({ top, behavior: stage.calm ? 'instant' : 'smooth' })
   }
 

@@ -43,6 +43,23 @@ export function Still({ onFullEffects }: { onFullEffects: () => void }) {
       </section>
       </div>
 
+      <section className="band band-mi">
+        <div className="wrap split">
+          <img className="split-shot" src={projects.mi.image} alt="M.I Enterprises home page" width="1280" height="800" loading="lazy" />
+          <div>
+            <div className="kicker">Floor 4 / {projects.mi.name}</div>
+            <h2>The chemical store.</h2>
+            <ul className="facts">
+              <li><b>Interface</b>: what a buyer sees first</li>
+              <li><b>Periodic table</b>: tap a tile and the site shows that product’s name, formula and kind</li>
+              <li><b>Quote form</b>: a request goes out by email, or by WhatsApp</li>
+              <li><b>Products</b>: pharma, cosmetic and industrial chemicals, solvents and lubricants</li>
+            </ul>
+            <ProjectLinks {...projects.mi} />
+          </div>
+        </div>
+      </section>
+
       <TakeApart />
       <XRay />
 

@@ -45,7 +45,7 @@ export function createApplication(stage: Stage, { person, button, caption, clear
 
   const advance = (dt: number) => {
     if (sending < 0) return;
-    if (stage.level !== 1) { sending = -1; step = -1; button.disabled = false; button.textContent = 'Send an application'; return; }
+    if (stage.level !== 2) { sending = -1; step = -1; button.disabled = false; button.textContent = 'Send an application'; return; }
     sending += dt;
     const n = LEG.reduce((found, leg, i) => (sending >= leg[0] ? i : found), -1);
     if (n !== step) {
